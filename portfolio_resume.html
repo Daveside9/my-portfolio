@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Yanom David – Portfolio Resume</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #0f0f1a;
+      color: #e0e0e0;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    /* ── PAGE WRAPPER ── */
+    .page {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 40px 48px;
+      background: #13131f;
+    }
+
+    /* ── HEADER ── */
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      padding-bottom: 28px;
+      border-bottom: 2px solid #6c63ff;
+      margin-bottom: 32px;
+    }
+
+    .header-text h1 {
+      font-size: 32px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #6c63ff, #a78bfa, #38bdf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: 1px;
+    }
+
+    .header-text .title {
+      font-size: 14px;
+      color: #a78bfa;
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    .header-text .tagline {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-top: 6px;
+      max-width: 540px;
+    }
+
+    .contact-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 10px;
+    }
+
+    .contact-bar a, .contact-bar span {
+      font-size: 12px;
+      color: #38bdf8;
+      text-decoration: none;
+    }
+
+    .contact-bar span.sep { color: #475569; }
+
+    /* ── SECTION ── */
+    .section {
+      margin-bottom: 30px;
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #6c63ff;
+      border-bottom: 1px solid #2a2a3d;
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+    }
+
+    /* ── ABOUT ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .about-col p {
+      color: #cbd5e1;
+      margin-bottom: 6px;
+      font-size: 12.5px;
+    }
+
+    .about-col strong { color: #a78bfa; }
+
+    .about-intro {
+      color: #cbd5e1;
+      margin-bottom: 16px;
+      font-size: 13px;
+    }
+
+    /* ── SKILLS ── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .skill-card {
+      background: #1a1a2e;
+      border: 1px solid #2a2a3d;
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+
+    .skill-card h4 {
+      font-size: 13px;
+      font-weight: 700;
+      color: #e2e8f0;
+      margin-bottom: 6px;
+    }
+
+    .skill-bar-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .skill-bar {
+      flex: 1;
+      height: 6px;
+      background: #2a2a3d;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .skill-fill {
+      height: 100%;
+      border-radius: 4px;
+      background: linear-gradient(90deg, #6c63ff, #38bdf8);
+    }
+
+    .skill-pct {
+      font-size: 11px;
+      color: #a78bfa;
+      font-weight: 700;
+      min-width: 32px;
+      text-align: right;
+    }
+
+    .skill-desc {
+      font-size: 11px;
+      color: #94a3b8;
+    }
+
+    .skill-badge {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 2px 8px;
+      border-radius: 20px;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .skill-badge.expert   { background: #1e3a5f; color: #38bdf8; }
+    .skill-badge.advanced { background: #2d1f4f; color: #a78bfa; }
+
+    /* ── PROJECTS ── */
+    .project-item {
+      background: #1a1a2e;
+      border: 1px solid #2a2a3d;
+      border-left: 3px solid #6c63ff;
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+
+    .project-item h3 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #a78bfa;
+      margin-bottom: 6px;
+    }
+
+    .project-item p {
+      font-size: 12px;
+      color: #cbd5e1;
+      margin-bottom: 8px;
+    }
+
+    .project-item ul {
+      padding-left: 18px;
+      margin-bottom: 8px;
+    }
+
+    .project-item ul li {
+      font-size: 11.5px;
+      color: #94a3b8;
+      margin-bottom: 3px;
+    }
+
+    .tech-tag {
+      display: inline-block;
+      background: #1e3a5f;
+      color: #38bdf8;
+      font-size: 10.5px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-right: 4px;
+      margin-top: 4px;
+    }
+
+    .project-links {
+      margin-top: 8px;
+    }
+
+    .project-links a {
+      color: #6c63ff;
+      font-size: 11.5px;
+      text-decoration: none;
+      margin-right: 12px;
+    }
+
+    /* ── EDUCATION ── */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .edu-card {
+      background: #1a1a2e;
+      border: 1px solid #2a2a3d;
+      border-radius: 8px;
+      padding: 14px;
+    }
+
+    .edu-card h4 {
+      font-size: 13px;
+      font-weight: 700;
+      color: #a78bfa;
+      margin-bottom: 6px;
+    }
+
+    .edu-card p {
+      font-size: 12px;
+      color: #94a3b8;
+      line-height: 1.7;
+    }
+
+    /* ── CERTIFICATES ── */
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .cert-card {
+      background: #1a1a2e;
+      border: 1px solid #2a2a3d;
+      border-radius: 8px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .cert-icon {
+      width: 38px;
+      height: 38px;
+      background: linear-gradient(135deg, #6c63ff, #38bdf8);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .cert-info h4 {
+      font-size: 13px;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+
+    .cert-info p {
+      font-size: 11.5px;
+      color: #94a3b8;
+      margin-top: 3px;
+    }
+
+    /* ── CONTACT ── */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .contact-card {
+      background: #1a1a2e;
+      border: 1px solid #2a2a3d;
+      border-radius: 8px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .contact-card .icon {
+      font-size: 22px;
+      margin-bottom: 6px;
+    }
+
+    .contact-card h4 {
+      font-size: 12px;
+      font-weight: 700;
+      color: #a78bfa;
+      margin-bottom: 4px;
+    }
+
+    .contact-card a, .contact-card p {
+      font-size: 11.5px;
+      color: #38bdf8;
+      text-decoration: none;
+      word-break: break-all;
+    }
+
+    /* ── FOOTER ── */
+    .footer {
+      margin-top: 36px;
+      padding-top: 16px;
+      border-top: 1px solid #2a2a3d;
+      text-align: center;
+      font-size: 11px;
+      color: #475569;
+    }
+
+    /* ── PRINT ── */
+    @media print {
+      body { background: #0f0f1a !important; }
+      .page { padding: 24px 32px; }
+      .skill-fill { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .tech-tag, .skill-badge, .cert-icon { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ══ HEADER ══ -->
+  <header class="header">
+    <div class="header-text">
+      <h1>YANOM DAVID</h1>
+      <div class="title">Full-Stack Developer &nbsp;|&nbsp; Business Analyst &nbsp;|&nbsp; Tech Innovator</div>
+      <div class="tagline">
+        Passionate software developer specialising in Python and modern web technologies.
+        I build scalable applications and provide strategic business insights to drive digital transformation.
+      </div>
+      <div class="contact-bar">
+        <a href="mailto:daveside00468@gmail.com">✉ daveside00468@gmail.com</a>
+        <span class="sep">|</span>
+        <a href="https://www.linkedin.com/in/joel-david-239383206/">🔗 LinkedIn</a>
+        <span class="sep">|</span>
+        <a href="https://github.com/Daveside9">💻 github.com/Daveside9</a>
+        <span class="sep">|</span>
+        <span>📍 Kaduna, Nigeria</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ══ ABOUT ══ -->
+  <section class="section">
+    <div class="section-title">About Me</div>
+    <p class="about-intro">
+      I'm a dedicated software developer with expertise in Python, Django, and modern web technologies.
+      My passion lies in creating efficient, scalable solutions that bridge the gap between complex technical
+      requirements and real-world business needs. With a strong background in business analysis and strategic
+      planning, I bring a unique perspective to software development — I don't just write code, I craft solutions
+      that drive business growth and deliver measurable value.
+    </p>
+    <div class="about-grid">
+      <div class="about-col">
+        <p><strong>Location:</strong> Kaduna, Nigeria</p>
+        <p><strong>Specialisation:</strong> Backend Development &amp; Business Analysis</p>
+        <p><strong>Primary Tech:</strong> Python, Django, MongoDB</p>
+        <p><strong>Languages:</strong> English, Jaba, Koro</p>
+        <p><strong>Approach:</strong> User-centred, scalable solutions</p>
+      </div>
+      <div class="about-col">
+        <p><strong>Mission:</strong> Creating technology solutions that solve real business problems</p>
+        <p><strong>Vision:</strong> Bridging the gap between technology and business strategy</p>
+        <p><strong>Values:</strong> Innovation, Excellence, Continuous Learning</p>
+        <p><strong>Interests:</strong> Sports, Technology Trends, Business Strategy</p>
+        <p><strong>Passion:</strong> Turning complex challenges into elegant solutions</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SKILLS ══ -->
+  <section class="section">
+    <div class="section-title">Skills</div>
+    <div class="skills-grid">
+
+      <div class="skill-card">
+        <h4>Python</h4>
+        <div class="skill-bar-wrap">
+          <div class="skill-bar"><div class="skill-fill" style="width:92%"></div></div>
+          <span class="skill-pct">92%</span>
+        </div>
+        <p class="skill-desc">Advanced backend development with Django, Flask, and FastAPI. Built multiple full-stack applications including Bible GPT, NaijaHarvest, and Pairnest.</p>
+        <span class="skill-badge expert">Expert</span>
+      </div>
+
+      <div class="skill-card">
+        <h4>Django</h4>
+        <div class="skill-bar-wrap">
+          <div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div>
+          <span class="skill-pct">88%</span>
+        </div>
+        <p class="skill-desc">Full-featured web framework mastery. Created NaijaHarvest with role-based auth, admin dashboard, and Bible GPT with NextAuth integration.</p>
+        <span class="skill-badge expert">Expert</span>
+      </div>
+
+      <div class="skill-card">
+        <h4>Flask</h4>
+        <div class="skill-bar-wrap">
+          <div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div>
+          <span class="skill-pct">85%</span>
+        </div>
+        <p class="skill-desc">Lightweight framework expertise for rapid development. Built Grain Price Tracker with real-time data visualisation and API integrations.</p>
+        <span class="skill-badge expert">Expert</span>
+      </div>
+
+      <div class="skill-card">
+        <h4>FastAPI</h4>
+        <div class="skill-bar-wrap">
+          <div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div>
+          <span class="skill-pct">80%</span>
+        </div>
+        <p class="skill-desc">Modern Python web framework for building high-performance APIs with automatic documentation and type validation.</p>
+        <span class="skill-badge advanced">Advanced</span>
+      </div>
+
+      <div class="skill-card">
+        <h4>Database Design</h4>
+        <div class="skill-bar-wrap">
+          <div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div>
+          <span class="skill-pct">85%</span>
+        </div>
+        <p class="skill-desc">Comprehensive database architecture and optimisation. Implemented complex data models across multiple projects with SQLite and NoSQL solutions.</p>
+        <span class="skill-badge expert">Expert</span>
+      </div>
+
+      <div class="skill-card">
+        <h4>GitHub</h4>
+        <div class="skill-bar-wrap">
+          <div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div>
+          <span class="skill-pct">90%</span>
+        </div>
+        <p class="skill-desc">Expert version control and project management. Maintained multiple repositories with proper documentation, branching strategies, and collaborative workflows.</p>
+        <span class="skill-badge expert">Expert</span>
+      </div>
+
+      <div class="skill-card">
+        <h4>Business Plan</h4>
+        <div class="skill-bar-wrap">
+          <div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div>
+          <span class="skill-pct">88%</span>
+        </div>
+        <p class="skill-desc">Strategic business planning and market analysis. Created comprehensive business plans with financial projections and execution strategies.</p>
+        <span class="skill-badge expert">Expert</span>
+      </div>
+
+      <div class="skill-card">
+        <h4>Business Development</h4>
+        <div class="skill-bar-wrap">
+          <div class="skill-bar"><div class="skill-fill" style="width:82%"></div></div>
+          <span class="skill-pct">82%</span>
+        </div>
+        <p class="skill-desc">Strategic growth planning and market expansion. Experience in identifying opportunities, partnership development, and scaling strategies.</p>
+        <span class="skill-badge advanced">Advanced</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══ PROJECTS ══ -->
+  <section class="section">
+    <div class="section-title">Projects</div>
+
+    <div class="project-item">
+      <h3>DataMiner – Universal Data Analysis &amp; Web Scraping Platform</h3>
+      <p>A comprehensive data mining and analysis platform that extracts, processes, and analyses data from multiple web sources. Features advanced web scraping, pattern recognition, real-time monitoring, and AI-powered analytics.</p>
+      <ul>
+        <li>Universal web scraping with Beautiful Soup &amp; Selenium</li>
+        <li>AI-powered data prediction and trend analysis</li>
+        <li>Professional monitoring platform with subscription tiers (Free, Pro, Enterprise)</li>
+        <li>Real-time screenshot monitoring with change detection</li>
+        <li>Django backend with authentication and subscription plans</li>
+      </ul>
+      <div>
+        <span class="tech-tag">Python</span><span class="tech-tag">Django</span><span class="tech-tag">Flask</span>
+        <span class="tech-tag">Beautiful Soup</span><span class="tech-tag">Selenium</span><span class="tech-tag">Pandas</span>
+        <span class="tech-tag">SQLite</span><span class="tech-tag">JavaScript</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/Daveside9/DataMiner">💻 github.com/Daveside9/DataMiner</a>
+      </div>
+    </div>
+
+    <div class="project-item">
+      <h3>MatchHang (Gidanbanta) – Live Sports Streaming Platform</h3>
+      <p>Production-ready live sports streaming platform with social viewing rooms, real-time chat, virtual credits system, and fantasy football. Built for the Nigerian market with local payment integration.</p>
+      <ul>
+        <li>Live match streaming with HLS video player integration</li>
+        <li>Real-time chat with Socket.IO (3 free messages + paid unlock)</li>
+        <li>Virtual credits system (₦100 per match chat unlock)</li>
+        <li>Fantasy football with team builder and contests</li>
+        <li>Nigerian payment integration (Opay, PalmPay, Moniepoint)</li>
+      </ul>
+      <div>
+        <span class="tech-tag">Next.js 14</span><span class="tech-tag">TypeScript</span><span class="tech-tag">Tailwind CSS</span>
+        <span class="tech-tag">FastAPI</span><span class="tech-tag">PostgreSQL</span><span class="tech-tag">Redis</span>
+        <span class="tech-tag">Socket.IO</span><span class="tech-tag">SQLAlchemy</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/Daveside9/Gidanbanta">💻 github.com/Daveside9/Gidanbanta</a>
+      </div>
+    </div>
+
+    <div class="project-item">
+      <h3>Pairnest – Love Pairing Platform</h3>
+      <p>Secure matchmaking app that matches users based on interest compatibility and preferences. Includes facial verification, thumbprint biometric login, booking system, and real-time admin monitoring dashboard.</p>
+      <ul>
+        <li>Facial + biometric authentication</li>
+        <li>Real-time admin dashboard with ban/edit/search</li>
+        <li>User notifications &amp; WebSocket updates</li>
+        <li>Fully responsive with dark/light themes</li>
+      </ul>
+      <div class="project-links">
+        <a href="https://github.com/Daveside9/PairNest">💻 github.com/Daveside9/PairNest</a>
+        <a href="https://go.screenpal.com/watch/cTj23nn2opJ">▶ Demo Video</a>
+      </div>
+    </div>
+
+    <div class="project-item">
+      <h3>NaijaHarvest Web App</h3>
+      <p>Django-powered agricultural marketplace allowing farmers to upload and sell their farm produce, with a reserved farmers dashboard, role-based authentication, and Django Admin integration.</p>
+      <ul>
+        <li>Farmers upload and list farm produce</li>
+        <li>Admin dashboard for backend management</li>
+        <li>Search and filter by product category</li>
+        <li>Fully responsive, mobile-friendly UI</li>
+      </ul>
+      <div>
+        <span class="tech-tag">Django</span><span class="tech-tag">Python</span><span class="tech-tag">HTML/CSS</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/Daveside9/NaijaHarvest">💻 github.com/Daveside9/NaijaHarvest</a>
+        <a href="https://go.screenpal.com/watch/cTj2rLn2okL">▶ Demo Video</a>
+      </div>
+    </div>
+
+    <div class="project-item">
+      <h3>Bible GPT – AI-Powered Scripture Study</h3>
+      <p>Full-stack web application providing an interactive way to study the Bible using AI. Users can ask questions, get detailed explanations of scripture, and engage in conversational biblical exploration.</p>
+      <ul>
+        <li>AI-powered chat for biblical insights (Google Generative AI)</li>
+        <li>Secure user authentication with NextAuth.js</li>
+        <li>Light &amp; dark mode; modern responsive UI</li>
+        <li>Django REST API backend with SQLite database</li>
+      </ul>
+      <div>
+        <span class="tech-tag">Next.js</span><span class="tech-tag">TypeScript</span><span class="tech-tag">Tailwind CSS</span>
+        <span class="tech-tag">Django</span><span class="tech-tag">Python</span><span class="tech-tag">Google Generative AI</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/Daveside9/MybibleAI">💻 github.com/Daveside9/MybibleAI</a>
+      </div>
+    </div>
+
+    <div class="project-item">
+      <h3>Grain Price Tracker</h3>
+      <p>Web application that tracks grain prices (Rice, Ginger, Maize, Cocoa) in Nigeria with real-time data visualisation and dynamic price analysis.</p>
+      <div>
+        <span class="tech-tag">Flask</span><span class="tech-tag">Python</span><span class="tech-tag">Data Visualisation</span>
+      </div>
+    </div>
+
+    <div class="project-item">
+      <h3>WasteFlow – Marine Waste Circular Economy Platform</h3>
+      <p>Full-stack NIMASA-BEAP hackathon prototype that connects waste sellers, independent weighers, buyers, and administrators through role-based marketplaces and trade-tracking workflows.</p>
+      <ul>
+        <li>Open-Meteo AI-assisted hotspot risk scanning for Nigerian waterways</li>
+        <li>Seller listings and weigher verification of waste weight and condition</li>
+        <li>Buyer reservation, inspection scheduling, payment, and completion actions</li>
+        <li>JWT authentication, role dashboards, trade timelines, and Blue Credits</li>
+        <li>Responsive React interface with a Django REST backend and SQLite database</li>
+      </ul>
+      <div>
+        <span class="tech-tag">React</span><span class="tech-tag">TypeScript</span><span class="tech-tag">Vite</span>
+        <span class="tech-tag">Tailwind CSS</span><span class="tech-tag">Leaflet</span><span class="tech-tag">Django</span>
+        <span class="tech-tag">Django REST Framework</span><span class="tech-tag">JWT</span><span class="tech-tag">SQLite</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/Daveside9/WASTEFLOW">💻 github.com/Daveside9/WASTEFLOW</a>
+      </div>
+    </div>
+
+    <div class="project-item">
+      <h3>Forex Prediction Bot – Head &amp; Shoulders Analysis</h3>
+      <p>Educational React and FastAPI forex research application for detecting confirmed regular and inverse Head &amp; Shoulders patterns, backtesting setups, and reporting MT4/MT5 trade outcomes.</p>
+      <ul>
+        <li>Retrieves Yahoo Finance OHLCV data and requires neckline breaks with retests</li>
+        <li>Generates BUY, SELL, or HOLD setups with entry, stop-loss, and take-profit details</li>
+        <li>Runs closed-candle backtests and displays trade performance metrics</li>
+        <li>Includes SQLite trade memory, JWT authentication, and CSV analysis</li>
+        <li>Provides MQL4/MQL5 integrations with explicitly demo-first trading controls</li>
+      </ul>
+      <div>
+        <span class="tech-tag">React</span><span class="tech-tag">FastAPI</span><span class="tech-tag">Python</span>
+        <span class="tech-tag">Pandas</span><span class="tech-tag">NumPy</span><span class="tech-tag">yfinance</span>
+        <span class="tech-tag">SQLite</span><span class="tech-tag">JWT</span><span class="tech-tag">MQL4</span><span class="tech-tag">MQL5</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/Daveside9/my-forex-bot">💻 github.com/Daveside9/my-forex-bot</a>
+        <a href="https://github.com/Daveside9/forex-bot-backend">⚙️ github.com/Daveside9/forex-bot-backend</a>
+      </div>
+    </div>
+
+    <div class="project-item">
+      <h3>Remote Job Agent</h3>
+      <p>End-to-end local job discovery application that collects remote and freelance vacancies, scores listings against a configurable career profile, stores results in SQLite, and sends high-value matches to Telegram.</p>
+      <ul>
+        <li>Collects listings from public APIs and RSS feeds</li>
+        <li>Scores backend, business development, and business analysis roles</li>
+        <li>Stores unseen jobs and application statuses in SQLite</li>
+        <li>Provides a React dashboard with search, filtering, and application tracking</li>
+        <li>Generates editable cover-letter drafts and supports Greenhouse field filling</li>
+        <li>Keeps application submission, CAPTCHA, and custom questions under human control</li>
+      </ul>
+      <div>
+        <span class="tech-tag">Python</span><span class="tech-tag">Flask</span><span class="tech-tag">SQLite</span>
+        <span class="tech-tag">React</span><span class="tech-tag">HTTPX</span><span class="tech-tag">Beautiful Soup</span>
+        <span class="tech-tag">APScheduler</span><span class="tech-tag">Telegram Bot API</span><span class="tech-tag">Playwright</span>
+      </div>
+    </div>
+
+    <div class="project-item">
+      <h3>Weather Forecast Application</h3>
+      <p>Real-time weather application that provides current weather conditions for any city worldwide, integrated with the OpenWeatherMap API.</p>
+      <div>
+        <span class="tech-tag">React</span><span class="tech-tag">Axios</span><span class="tech-tag">OpenWeatherMap API</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/Daveside9/my-weather-forecast">💻 github.com/Daveside9/my-weather-forecast</a>
+      </div>
+    </div>
+
+    <div class="project-item">
+      <h3>Secure Password Manager</h3>
+      <p>Client-side password manager with AES encryption for secure credential storage, master password protection, and encrypted local storage.</p>
+      <div>
+        <span class="tech-tag">React</span><span class="tech-tag">CryptoJS</span><span class="tech-tag">AES Encryption</span>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ══ CERTIFICATES ══ -->
+  <section class="section">
+    <div class="section-title">Certificates</div>
+    <div class="cert-grid">
+      <div class="cert-card">
+        <div class="cert-icon">🏆</div>
+        <div class="cert-info">
+          <h4>ALX Ventures Certificate</h4>
+          <p>50 Founder Academy – ALX Africa</p>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">🖥️</div>
+        <div class="cert-info">
+          <h4>Backend Development Certificate</h4>
+          <p>Professional Backend Development Training</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ EDUCATION ══ -->
+  <section class="section">
+    <div class="section-title">Educational Background</div>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <h4>Primary School</h4>
+        <p><strong>Adakole Nur/Pri School</strong><br/>Class 1–6<br/>Foundation Education</p>
+      </div>
+      <div class="edu-card">
+        <h4>Secondary School</h4>
+        <p><strong>Jupavi Secondary School</strong><br/>WAEC Certificate<br/>Completed: 2010</p>
+      </div>
+      <div class="edu-card">
+        <h4>Higher Education</h4>
+        <p><strong>Nuhu Bamalli Polytechnic</strong><br/>Kaduna State, Nigeria<br/>National Diploma – Estate Management</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ CONTACT ══ -->
+  <section class="section">
+    <div class="section-title">Contact</div>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="icon">✉️</div>
+        <h4>Email</h4>
+        <a href="mailto:daveside00468@gmail.com">daveside00468@gmail.com</a>
+      </div>
+      <div class="contact-card">
+        <div class="icon">🔗</div>
+        <h4>LinkedIn</h4>
+        <a href="https://www.linkedin.com/in/joel-david-239383206/">joel-david-239383206</a>
+      </div>
+      <div class="contact-card">
+        <div class="icon">💻</div>
+        <h4>GitHub</h4>
+        <a href="https://github.com/Daveside9">github.com/Daveside9</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ FOOTER ══ -->
+  <div class="footer">
+    Yanom David &nbsp;·&nbsp; Full-Stack Developer &amp; Business Analyst &nbsp;·&nbsp; Kaduna, Nigeria &nbsp;·&nbsp; 2025
+  </div>
+
+</div>
+</body>
+</html>

@@ -114,7 +114,7 @@ const Project = () => {
 
     {
       id: 'gidanbanta',
-      title: 'MatchHang (Gidanbanta) - Live Sports Streaming Platform',
+      title: 'Gidanbanta - Live Sports Streaming Platform',
       content: (
         <div>
           <p>
@@ -189,54 +189,6 @@ const Project = () => {
       ),
     },
 
-    {
-      id: 'matchhangLive',
-      title: 'MatchHang – Real Match Data & Live Streaming Setup',
-      content: (
-        <div>
-          <p>
-            An extension of the MatchHang platform featuring full real-time match data integration
-            from multiple free sports APIs. Brings live Champions League and Europa League matches
-            directly into the platform with working HLS stream URLs, live score updates, and
-            automatic match scheduling.
-          </p>
-          <ul>
-            <li>🔴 Live match data — Real Madrid vs Man City, Barcelona vs Liverpool, Arsenal vs Bayern</li>
-            <li>📡 ESPN Soccer API integration — unlimited, no API key required</li>
-            <li>🏟️ TheSportsDB integration — live scores for Premier League, La Liga, Champions League</li>
-            <li>📊 Football-Data.org integration — official data source (free tier)</li>
-            <li>🎥 Working HLS stream URLs for all matches</li>
-            <li>🔄 Real-time score & status updates with live indicators</li>
-            <li>📅 18 Europa League matches auto-fetched and scheduled</li>
-            <li>🗄️ Database seeded with 28+ matches (11 live, 17 scheduled)</li>
-          </ul>
-          <div className="tech-stack">
-            <p><strong>Tech Stack:</strong> Python, FastAPI, PostgreSQL, ESPN API, TheSportsDB, Football-Data.org, HLS Streaming</p>
-          </div>
-          <div className="project-highlights">
-            <p><strong>Live Dashboard Features:</strong></p>
-            <ul>
-              <li>🔴 Live filter — view all currently live matches</li>
-              <li>🏆 League filter — browse by competition</li>
-              <li>📺 Match rooms — video player + real-time chat per match</li>
-              <li>⚡ Auto-transitions — matches go live at scheduled time</li>
-              <li>🤖 Autonomous AI agent for continuous data monitoring</li>
-            </ul>
-          </div>
-          <div className="buttons">
-            <a
-              href="https://github.com/Daveside9/Gidanbanta"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn github-btn"
-            >
-              💻 GitHub Repo
-            </a>
-          </div>
-        </div>
-      ),
-    },
-    
 {
   id: 'pairnest',
   title: 'Pairnest – Love Pairing Platform',
@@ -378,6 +330,237 @@ const Project = () => {
           className="btn demo-btn"
         >
           ▶ Launch App
+        </a>
+      </div>
+    </div>
+  ),
+},
+
+{
+  id: 'remoteJobAgent',
+  title: 'Remote Job Agent',
+  content: (
+    <div>
+      <p>
+        Remote Job Agent is an end-to-end local job discovery application that collects remote and
+        freelance opportunities, matches listings against a configurable career profile, stores
+        results in SQLite, and sends high-value matches to Telegram.
+      </p>
+      <ul>
+        <li>🔎 Collects vacancies from public APIs and RSS feeds</li>
+        <li>📊 Scores backend, business development, and business analysis roles</li>
+        <li>💾 Uses SQLite to prevent duplicate alerts and track applications</li>
+        <li>📱 Sends individual Telegram alerts and daily scan summaries</li>
+        <li>🧑‍💼 Maintains a 90%+ application-review queue</li>
+        <li>📝 Generates editable Greenhouse cover-letter drafts</li>
+        <li>🌐 Includes a React dashboard with search and source filters</li>
+        <li>🛡️ Keeps job application submission fully human-controlled</li>
+      </ul>
+      <div className="tech-stack">
+        <p><strong>Tech Stack:</strong> Python, Flask, SQLite, HTTPX, Beautiful Soup, APScheduler, Telegram Bot API, React, Playwright</p>
+      </div>
+      <div className="project-highlights">
+        <p><strong>Key Capabilities:</strong></p>
+        <ul>
+          <li>Seven source modules with normalized listing data and resilient scraping</li>
+          <li>Weighted role, skill, location, and job-type matching</li>
+          <li>AI-role and AI-tool restrictions in the scoring engine</li>
+          <li>Dry-run, one-time, and scheduled UTC scan modes</li>
+          <li>Application status tracking for applied and dismissed listings</li>
+          <li>Optional visible-browser field filling for supported Greenhouse forms</li>
+        </ul>
+      </div>
+      <div className="project-highlights">
+        <p><strong>Privacy and Human Oversight:</strong></p>
+        <ul>
+          <li>Credentials remain in environment variables</li>
+          <li>The agent never submits applications or uploads documents</li>
+          <li>Browser automation does not bypass CAPTCHA or answer custom questions</li>
+          <li>Every description and application remains available for manual review</li>
+        </ul>
+      </div>
+      <div className="buttons">
+        <button
+          onClick={() => setOpenProject(openProject === 'remoteJobAgent' ? null : 'remoteJobAgentFeatures')}
+          className="btn demo-btn"
+        >
+          🤖 View Workflow
+        </button>
+      </div>
+      {openProject === 'remoteJobAgentFeatures' && (
+        <div className="demo-container">
+          <div className="feature-showcase">
+            <h4>⚙️ How It Works</h4>
+            <ul>
+              <li>Public APIs and RSS feeds provide normalized job listings</li>
+              <li>The matcher calculates a 0.0–1.0 score from the candidate profile</li>
+              <li>SQLite stores qualifying listings and prevents duplicate alerts</li>
+              <li>Telegram receives new matches and a daily scan summary</li>
+              <li>The Flask API supplies jobs and application controls to React</li>
+            </ul>
+            <h4>📋 Application Review Workflow</h4>
+            <ul>
+              <li>Jobs scoring at least 90% enter the pending-review queue</li>
+              <li>The dashboard opens the original listing and prepares a cover letter</li>
+              <li>Greenhouse fields can be filled in a visible browser</li>
+              <li>The user manually marks listings as applied or dismissed</li>
+            </ul>
+            <h4>⚠️ Responsible Use</h4>
+            <ul>
+              <li>Public sources and RSS feeds can change without notice</li>
+              <li>Match scores are ranking aids, not employment predictions</li>
+              <li>Keyword matching may miss valid roles or rank weak matches highly</li>
+              <li>The Otta module is documented as unavailable until browser automation is implemented</li>
+            </ul>
+          </div>
+        </div>
+      )}
+    </div>
+  ),
+},
+
+{
+  id: 'wasteflow',
+  title: 'WasteFlow – Marine Waste Circular Economy Platform',
+  content: (
+    <div>
+      <p>
+        WasteFlow is a full-stack marine-waste circular-economy prototype developed for the
+        NIMASA-BEAP Hackathon Track 6. It connects waste sellers, independent weighers, and
+        buyers through role-based dashboards, waste listings, trade tracking, and verification workflows.
+      </p>
+      <ul>
+        <li>♻️ Role-based workflows for sellers, weighers, buyers, and administrators</li>
+        <li>📍 AI-assisted hotspot scanning with live Open-Meteo weather data</li>
+        <li>📦 Waste listing creation and weight verification</li>
+        <li>🤝 Buyer reservations, inspections, payments, and completion tracking</li>
+        <li>🧾 Trade timelines for traceable marketplace activity</li>
+        <li>🔐 JWT authentication with protected role dashboards</li>
+        <li>🌙 Responsive light and dark themes</li>
+      </ul>
+      <div className="tech-stack">
+        <p><strong>Tech Stack:</strong> React 18, TypeScript, Vite, Tailwind CSS, React Router, Leaflet, Django 5.2, Django REST Framework, JWT, SQLite</p>
+      </div>
+      <div className="project-highlights">
+        <p><strong>Key Capabilities:</strong></p>
+        <ul>
+          <li>Open-Meteo rule-based risk scores for 18 Nigerian coastal and waterway points</li>
+          <li>Seller listings with waste type, location, coordinates, weight, and price</li>
+          <li>Weigher verification of weight and waste condition</li>
+          <li>Inspection scheduling and agreed-weight confirmation</li>
+          <li>Simulated payment and completion flow with Blue Credits</li>
+          <li>Role notifications and Django admin management</li>
+        </ul>
+      </div>
+      <div className="project-highlights">
+        <p><strong>Prototype Status:</strong></p>
+        <ul>
+          <li>Payment and escrow actions are simulated, not linked to a real provider</li>
+          <li>The hotspot engine is rule-based and does not use physical waste detection</li>
+          <li>Local demo accounts and SQLite support development and demonstrations</li>
+          <li>Production deployment requires real payments, authorization hardening, and managed infrastructure</li>
+        </ul>
+      </div>
+      <div className="buttons">
+        <a
+          href="https://github.com/Daveside9/WASTEFLOW"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn github-btn"
+        >
+          💻 GitHub Repo
+        </a>
+        <button
+          onClick={() => setOpenProject(openProject === 'wasteflow' ? null : 'wasteflowWorkflow')}
+          className="btn demo-btn"
+        >
+          ♻️ View Workflow
+        </button>
+      </div>
+      {openProject === 'wasteflowWorkflow' && (
+        <div className="demo-container">
+          <div className="feature-showcase">
+            <h4>⚙️ How It Works</h4>
+            <ul>
+              <li>The hotspot scanner combines precipitation, wind, humidity, and known-risk conditions</li>
+              <li>A seller creates a waste listing</li>
+              <li>A weigher verifies the weight and waste condition</li>
+              <li>A buyer reserves the listing and schedules an inspection</li>
+              <li>The buyer confirms the agreed weight and submits a payment action</li>
+              <li>The seller confirms payment, completes the trade, and earns Blue Credits</li>
+            </ul>
+            <h4>🏛️ NIMASA-BEAP Alignment</h4>
+            <ul>
+              <li>Supports blue circular-economy waste recovery</li>
+              <li>Connects community waste supply with recycling demand</li>
+              <li>Adds verification and traceable trade timelines</li>
+              <li>Supports informal collectors and recycling organizations</li>
+            </ul>
+          </div>
+        </div>
+      )}
+    </div>
+  ),
+},
+
+{
+  id: 'forexPredictionBot',
+  title: 'Forex Prediction Bot – Head & Shoulders Analysis',
+  content: (
+    <div>
+      <p>
+        Forex Prediction Bot is an educational forex research application that detects confirmed
+        Head &amp; Shoulders and inverse Head &amp; Shoulders patterns, applies risk and trade-state
+        guard checks, and presents BUY, SELL, or HOLD setups through a React dashboard.
+      </p>
+      <ul>
+        <li>📈 Detects Head &amp; Shoulders patterns with neckline breaks and retests</li>
+        <li>🧠 Uses a supervisor and optional AI brain to suppress weak setups</li>
+        <li>🔙 Runs closed-candle backtests with setup and trade metrics</li>
+        <li>📊 Displays market charts, patterns, signals, and MT5 trade performance</li>
+        <li>📂 Accepts custom OHLCV CSV data for pattern analysis</li>
+        <li>🤖 Includes MT4 and MT5 Expert Advisor integrations</li>
+        <li>🔐 Provides JWT registration and login endpoints</li>
+      </ul>
+      <div className="tech-stack">
+        <p><strong>Tech Stack:</strong> React, React Router, Axios, Chart.js, Tailwind CSS, FastAPI, Python, Pydantic, Pandas, NumPy, yfinance, SQLite, JWT, MQL4, MQL5</p>
+      </div>
+      <div className="project-highlights">
+        <p><strong>Key Capabilities:</strong></p>
+        <ul>
+          <li>Yahoo Finance OHLCV collection with a four-minute cache</li>
+          <li>Confirmed regular and inverse pattern detection</li>
+          <li>Entry, stop-loss, take-profit, and setup-score generation</li>
+          <li>Historical trade-memory and AI supervisor safeguards</li>
+          <li>MT5 closed-position reporting, net P/L, and win-rate display</li>
+          <li>CSV upload and closed-candle Head &amp; Shoulders backtesting</li>
+        </ul>
+      </div>
+      <div className="project-highlights">
+        <p><strong>Trading Risk and Research Status:</strong></p>
+        <ul>
+          <li>This is a research and demonstration system, not financial advice</li>
+          <li>Confidence scores are setup rankings, not guaranteed profit probabilities</li>
+          <li>The MT5 EA is demo-first and requires explicit operator configuration</li>
+          <li>Backtests exclude spread, commissions, variable slippage, and funding costs</li>
+        </ul>
+      </div>
+      <div className="buttons">
+        <a
+          href="https://github.com/Daveside9/my-forex-bot"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn github-btn"
+        >
+          💻 Main Repository
+        </a>
+        <a
+          href="https://github.com/Daveside9/forex-bot-backend"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn demo-btn"
+        >
+          ⚙️ Backend Repository
         </a>
       </div>
     </div>
