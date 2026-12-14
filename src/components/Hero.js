@@ -27,10 +27,10 @@ const Hero = () => {
           <h1 className="name">
             <span className="gradient-text">YANOM DAVID</span>
           </h1>
-          <h2 className="title">Full-Stack Developer | Business Analyst | Tech Innovator</h2>
+          <h2 className="title">AI-Assisted Product Builder | Business Analyst | Tech Innovator</h2>
           <p className="description">
-            Passionate software developer specializing in Python and modern web technologies. 
-            I build scalable applications and provide strategic business insights to drive digital transformation.
+            I use AI to assist with implementation and debugging while I lead product direction,
+            guide development, and validate the results.
           </p>
           <div className="hero-buttons">
             <button className="btn-primary" onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}>

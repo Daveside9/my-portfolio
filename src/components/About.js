@@ -7,7 +7,7 @@ const About = () => {
       <div className="container">
         <div className="section-header">
           <h1>About Me</h1>
-          <p>Passionate developer with a unique blend of technical expertise and business acumen</p>
+          <p>Product-minded builder combining AI-assisted development with business analysis</p>
         </div>
         
         <div className="about-content">
@@ -21,18 +21,18 @@ const About = () => {
           
           <div className="about-text">
             <p>
-              I'm a dedicated software developer with expertise in Python, Django, and modern web technologies. 
-              My passion lies in creating efficient, scalable solutions that bridge the gap between complex 
-              technical requirements and real-world business needs.
+              I turn ideas into digital products by using AI tools to assist with code implementation
+              and debugging. I lead product direction, break ideas into requirements, and guide the
+              development process toward useful solutions.
             </p>
             <p>
-              With a strong background in business analysis and strategic planning, I bring a unique perspective 
-              to software development. I don't just write code – I craft solutions that drive business growth 
-              and deliver measurable value to organizations.
+              AI handles most of the code; my role is to navigate the work, test features, review
+              results, and iterate when something needs improvement. My business analysis background
+              helps me keep the focus on the problem a product is meant to solve.
             </p>
             <p>
-              When I'm not coding, I'm exploring emerging technologies, developing business strategies, 
-              or contributing to projects that make a positive impact in the tech community.
+              I value transparency, practical problem-solving, and continuous learning, and I want to
+              contribute to teams that use AI thoughtfully to move from ideas to working products.
             </p>
             
 
@@ -48,9 +48,9 @@ const About = () => {
             <p><strong>Location:</strong> Kaduna, Nigeria</p>
             <p><strong>Education:</strong> Secondary Education (WAEC 2010)</p>
             <p><strong>Languages:</strong> English, Jaba, Koro</p>
-            <p><strong>Specialization:</strong> Backend Development & Business Analysis</p>
-            <p><strong>Primary Technologies:</strong> Python, Django, MongoDB</p>
-            <p><strong>Approach:</strong> User-centered, scalable solutions</p>
+            <p><strong>Focus:</strong> AI-assisted product building &amp; business analysis</p>
+            <p><strong>Tools:</strong> AI coding assistants, Python, Django, MongoDB</p>
+            <p><strong>Approach:</strong> Guide development, test results, and iterate</p>
           </div>
           
           <div className="about-column">
