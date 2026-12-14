@@ -27,11 +27,29 @@ const Hero = () => {
           <h1 className="name">
             <span className="gradient-text">YANOM DAVID</span>
           </h1>
-          <h2 className="title">AI-Assisted Product Builder | Business Analyst | Tech Innovator</h2>
+          <h2 className="title">AI-Assisted Backend Developer | Business Analyst | Product Builder</h2>
           <p className="description">
-            I use AI to assist with implementation and debugging while I lead product direction,
-            guide development, and validate the results.
+            I build practical digital products that solve real business problems, combining
+            backend engineering, requirements analysis, role-based workflows, and data integrations.
           </p>
+          <div className="hero-metrics" aria-label="Portfolio highlights">
+            <div className="hero-metric">
+              <strong>13</strong>
+              <span>Portfolio Projects</span>
+            </div>
+            <div className="hero-metric">
+              <strong>Backend</strong>
+              <span>Role &amp; Workflow Systems</span>
+            </div>
+            <div className="hero-metric">
+              <strong>Data</strong>
+              <span>Multi-Source Integrations</span>
+            </div>
+            <div className="hero-metric">
+              <strong>Demo + Repo</strong>
+              <span>Working Evidence</span>
+            </div>
+          </div>
           <div className="hero-buttons">
             <button className="btn-primary" onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}>
               View Work

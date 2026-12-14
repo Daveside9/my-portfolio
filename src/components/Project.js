@@ -6,6 +6,22 @@ import PasswordManager from '../components/PasswordManager';
 const Project = () => {
   const [openProject, setOpenProject] = useState(null);
 
+  const projectStatuses = {
+    businessPlan: 'Document',
+    pitchDeck: 'Pitch Deck',
+    dataminer: 'Production Demo',
+    gidanbanta: 'Production-Ready',
+    pairnest: 'Demo',
+    NaijaHavest: 'Demo',
+    bibleAI: 'In Development',
+    grainPriceTracker: 'Local Demo',
+    remoteJobAgent: 'Local Application',
+    wasteflow: 'Hackathon Prototype',
+    forexPredictionBot: 'Research Demo',
+    weatherApp: 'Interactive Demo',
+    passwordManager: 'Browser Demo',
+  };
+
   const projects = [
     {
       id: 'businessPlan',
@@ -655,7 +671,7 @@ const Project = () => {
       <div className="container">
         <div className="section-header">
           <h1>My Projects</h1>
-          <p>A showcase of my work and technical expertise</p>
+          <p>Production-ready work, prototypes, demos, and source repositories with clear status</p>
         </div>
         
         <div className="projects-grid">
@@ -665,7 +681,10 @@ const Project = () => {
               onClick={() => toggleProject(project.id)}
               className="project-heading"
             >
-              {project.title}
+              <span>{project.title}</span>
+              <span className="project-status">
+                {projectStatuses[project.id] || 'Project'}
+              </span>
             </h3>
             {openProject === project.id && (
               <div className="project-details">{project.content}</div>

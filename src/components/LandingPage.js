@@ -8,7 +8,7 @@ const LandingPage = () => {
     <div className="landing-container">
       <div className="landing-content">
         <h1 className="landing-title">YANOM DAVID</h1>
-        <p className="landing-subtitle">Software Developer | Business Analyst | Innovator</p>
+        <p className="landing-subtitle">AI-Assisted Backend Developer | Business Analyst | Product Builder</p>
         <p className="landing-description">
           Crafting scalable back-end systems and turning complex problems into elegant solutions.
         </p>

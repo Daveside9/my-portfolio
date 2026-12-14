@@ -21,14 +21,14 @@ const About = () => {
           
           <div className="about-text">
             <p>
-              I turn ideas into digital products by using AI tools to assist with code implementation
-              and debugging. I lead product direction, break ideas into requirements, and guide the
-              development process toward useful solutions.
+              I turn business requirements into working digital products. My approach combines
+              backend development, systems thinking, and AI-assisted implementation to deliver
+              authenticated workflows, data integrations, dashboards, and practical automation.
             </p>
             <p>
-              AI handles most of the code; my role is to navigate the work, test features, review
-              results, and iterate when something needs improvement. My business analysis background
-              helps me keep the focus on the problem a product is meant to solve.
+              I define the problem, map requirements and user roles, guide the implementation,
+              test features, review results, and iterate until the product is useful and reliable.
+              AI is a development tool in that process, not a substitute for product judgement.
             </p>
             <p>
               I value transparency, practical problem-solving, and continuous learning, and I want to
